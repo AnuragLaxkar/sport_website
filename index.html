@@ -1,11 +1,338 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Sports Landing Page</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Custom Styling */
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8f9fa;
+      scroll-behavior: smooth;
+    }
+
+    .hero-section {
+  position: relative;
+  background: url('heroimg.jpg') no-repeat center center;
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+  padding: 0 20px; /* Padding for smaller screens */
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Black overlay with 50% opacity */
+  z-index: 1; /* Overlay above the background image */
+}
+
+.hero-section .text-center {
+  position: relative;
+  z-index: 2; /* Content above the overlay */
+}
+
+.hero-section h1 {
+  font-size: 4rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.hero-section p {
+  font-size: 1.5rem;
+}
+
+.hero-btn {
+  background-color: #ff4500;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 1.2rem;
+}
+
+.hero-btn:hover {
+  background-color: #ff4400ac;
+  color: rgba(255, 255, 255, 0.797);
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 1200px) {
+  .hero-section h1 {
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-section h1 {
+    font-size: 3rem;
+  }
+  .hero-section p {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+  .hero-section p {
+    font-size: 1.2rem;
+  }
+  .hero-btn {
+    font-size: 1rem;
+    padding: 8px 18px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+  .hero-section p {
+    font-size: 1rem;
+  }
+  .hero-btn {
+    font-size: 0.9rem;
+    padding: 7px 15px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-section h1 {
+    font-size: 1.8rem;
+  }
+  .hero-section p {
+    font-size: 0.9rem;
+  }
+  .hero-btn {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+  }
+}
+
+
+    .features-section {
+  padding: 60px 0;
+  background-color: #f0f0f0;
+}
+
+.features-section h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+  color: #ff4500;
+  font-weight: bold;
+}
+
+.feature-card {
+  background: #fff;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card .icon img {
+  border-radius: 10px;
+}
+
+.feature-card .card-title {
+  font-size: 1.5rem;
+  color: #ff4500;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.feature-card .card-text {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.5;
+}
+
+
+    .cta-section {
+      background-color: #ff4500;
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      /* margin-bottom: 20px; */
+    }
+
+    .footer {
+      background-color: #343a40;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .footer a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Contact Form Styling */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-form .form-control {
+      margin-bottom: 20px;
+    }
+
+    .form-heading {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+      color: #ff4500;
+    }
+
+    .btn-submit {
+      background-color: #ff4500;
+      color: white;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      width: 100%;
+    }
+
+    .btn-submit:hover {
+      background-color: #ff6347;
+    }
+  </style>
 </head>
+
 <body>
-    
+
+  <!-- Hero Section -->
+  <section class="hero-section d-flex align-items-center">
+    <div class="text-center">
+      <h1>Join the Ultimate Sports Experience</h1>
+      <p>Participate in the biggest sports event of the year!</p>
+      <a href="#features" class="btn hero-btn mt-4">Explore Events</a>
+    </div>
+  </section>
+
+<!-- Features Section -->
+<section id="features" class="features-section">
+    <div class="container">
+      <h2>Upcoming Sports Events</h2>
+      <div class="row text-center">
+        <div class="col-md-4">
+          <div class="card feature-card p-4 mb-4">
+            <div class="icon mb-3">
+              <img src="football.jpg" alt="Football Icon" class="img-fluid">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Football Tournament</h5>
+              <p class="card-text">Join us for an exciting football competition this season. Be part of the thrill and excitement on the field!</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card feature-card p-4 mb-4">
+            <div class="icon mb-3">
+              <img src="basketball.jpg" alt="Basketball Icon" class="img-fluid">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Basketball League</h5>
+              <p class="card-text">Compete with the top players in our annual basketball league. Showcase your skills and dominate the court.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card feature-card p-4 mb-4">
+            <div class="icon mb-3">
+              <img src="marathon.jpg" alt="Marathon Icon" class="img-fluid">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Marathon</h5>
+              <p class="card-text">Join our annual marathon for fitness and charity. Run alongside fellow athletes and make a difference.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- Call to Action Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Sign Up for the Next Big Event!</h2>
+      <p>Don’t miss out on your chance to be part of an exciting sports journey.</p>
+      <a href="#contact-form" class="btn btn-light btn-lg">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section id="contact-form" class="contact-form-section my-5">
+    <div class="container">
+      <div class="contact-form">
+        <h2 class="form-heading">Get In Touch</h2>
+        <form>
+          <div class="mb-3">
+            <label for="name" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="name" placeholder="Your Full Name" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+          </div>
+          <div class="mb-3">
+            <label for="event" class="form-label">Interested Event</label>
+            <select class="form-control" id="event" required>
+              <option value="">Select an Event</option>
+              <option value="football">Football Tournament</option>
+              <option value="basketball">Basketball League</option>
+              <option value="marathon">Marathon</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-control" id="message" rows="4" placeholder="Your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="mb-0">&copy; 2024 Sports Website</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS and dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
